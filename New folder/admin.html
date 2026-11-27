@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Sweet Crumbs Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6f4;--ink:#3b1f17;--rasp:#d6336c;--rasp2:#b3245a;--choc:#4a2518;--pink:#ffe0e6;--gold:#f2b544;--mut:#8a6a62}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.2}
+button,select,input,textarea{font:inherit}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+.top{background:var(--choc);color:#fff}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px}
+.top h1{font-size:1.3rem}.top a{color:#ffd0da;margin-right:14px;font-weight:600;text-decoration:none}
+.btn{border:0;border-radius:30px;padding:10px 22px;font-weight:700;background:var(--rasp);color:#fff;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--rasp2)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:#fff;color:var(--rasp);border:2px solid var(--rasp)}.btn.ghost:hover{background:var(--pink)}
+.btn.sm{padding:6px 14px;font-size:.85rem}.btn.red{background:#c0392b}
+.box{background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 22px #4a251812;margin-bottom:22px}
+.login{max-width:380px;margin:12vh auto}.login h2{margin-bottom:6px}.login p{color:var(--mut);margin-bottom:14px;font-size:.92rem}
+label{font-size:.85rem;font-weight:700;display:block;margin-bottom:3px}
+input,select,textarea{width:100%;padding:10px 13px;border-radius:12px;border:2px solid #f3c6cd;background:#fff}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
+.sizes .r{display:grid;grid-template-columns:1fr 130px 40px;gap:8px;margin-bottom:8px}
+.prev{width:140px;height:110px;border-radius:14px;background:var(--pink);object-fit:cover;display:none;margin-top:8px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.p{border:2px solid #f3d3d6;border-radius:16px;overflow:hidden;background:#fff}
+.p .im{height:130px;background:var(--pink);display:grid;place-items:center;font-size:3rem}.p .im img{width:100%;height:100%;object-fit:cover}
+.p .in{padding:12px}.p h3{font-size:1.05rem}.p small{color:var(--mut);display:block}
+.p .ac{display:flex;gap:8px;margin-top:10px}.off{opacity:.55}
+.msg{padding:10px 14px;border-radius:12px;margin-bottom:14px;display:none;font-weight:600}
+.msg.ok{display:block;background:#d5f5e3;color:#1e6b3a}.msg.er{display:block;background:#ffd9d9;color:#9b1c1c}
+.hide{display:none!important}
+@media(max-width:640px){.g{grid-template-columns:1fr}}
+</style></head><body>
+
+<div id="loginView" class="wrap"><div class="box login">
+<h2>🧁 Admin login</h2><p>Enter the admin password to manage products.</p>
+<div class="msg" id="lm"></div>
+<label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password">
+<button class="btn" id="lb" style="width:100%;margin-top:14px" onclick="login()">Login</button>
+</div></div>
+
+<div id="appView" class="hide">
+<div class="top"><div class="wrap"><h1>🧁 Sweet Crumbs · Admin</h1><div><a href="index.html" target="_blank">View website</a><button class="btn ghost sm" onclick="logout()">Logout</button></div></div></div>
+<div class="wrap">
+<div class="msg" id="m"></div>
+
+<div class="box"><h2 id="ft">Add new product</h2><br>
+<div class="g">
+ <div><label for="nm">Product name *</label><input id="nm" placeholder="e.g. Chocolate Truffle Cake"></div>
+ <div><label for="ct">Category *</label><input id="ct" list="cl" placeholder="e.g. Cakes"><datalist id="cl"></datalist></div>
+ <div class="full"><label for="ds">Description (detail)</label><textarea id="ds" rows="3" placeholder="Rich dark chocolate ganache layers."></textarea></div>
+
+ <div><label for="is">Image</label><select id="is" onchange="imgMode()"><option value="file">Upload from device</option><option value="url">Paste image link</option></select>
+  <div style="margin-top:8px"><input type="file" id="if" accept="image/*" onchange="pickFile()"><input id="iu" class="hide" placeholder="https://..." oninput="pickUrl()"></div>
+  <img id="pv" class="prev" alt="Preview"></div>
+ <div><label for="tg">Badge (optional)</label><select id="tg"><option value="">None</option><option>Bestseller</option><option>New</option><option>Fresh</option><option>Hot</option></select>
+  <label for="em" style="margin-top:10px">Emoji (shown if no image)</label><input id="em" maxlength="4" placeholder="🍰"></div>
+
+ <div class="full sizes"><label>Sizes &amp; prices (₹) * <small style="font-weight:400;color:var(--mut)">– customers see these as a dropdown</small></label>
+  <div id="sz"></div><button type="button" class="btn ghost sm" onclick="addRow()">+ Add size</button></div>
+
+ <div class="full"><label><input type="checkbox" id="av" checked style="width:auto;margin-right:6px">Show on website</label></div>
+</div>
+<div style="margin-top:16px;display:flex;gap:10px"><button class="btn" id="sb" onclick="saveP()">Save product</button><button class="btn ghost hide" id="cb" onclick="resetForm()">Cancel edit</button></div>
+</div>
+
+<div class="box"><h2>Your products (<span id="cnt">0</span>)</h2><br><div class="list" id="list"></div></div>
+
+<div class="box"><h2>Change password</h2><br><div class="g">
+ <div><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"></div>
+ <div style="align-self:end"><button class="btn ghost" onclick="changePw()">Update password</button></div></div></div>
+</div></div>
+
+<script>
+/* ====== PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL (same as index.html) ====== */
+const CFG={SHEET:"https://script.google.com/macros/s/AKfycbzaoLJR90-HDz5bhb35gziDMXHrxjErzde-UA1WJ9BWPt6YkTumcKyTq5nRN54uJvemcw/exec"};
+/* =========================================================================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let pw=sessionStorage.getItem("sc_admin_pw")||"",items=[],editId=null,imgData=null,imgUrl="";
+
+async function api(action,extra={}){
+ if(!CFG.SHEET)throw new Error("Paste your Apps Script Web App URL in CFG.SHEET (top of the script in admin.html).");
+ const r=await fetch(CFG.SHEET,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,password:pw,...extra})});
+ const j=await r.json();if(!j.success)throw new Error(j.error||"Request failed");return j;
+}
+function say(id,t,ok){const m=$(id);m.textContent=t;m.className="msg "+(ok?"ok":"er");clearTimeout(m._);m._=setTimeout(()=>m.className="msg",5000)}
+
+async function login(){
+ pw=$("#pw").value;$("#lb").disabled=true;
+ try{await api("login");sessionStorage.setItem("sc_admin_pw",pw);show()}
+ catch(e){say("#lm",e.message=="Wrong password"?"Wrong password":e.message)}
+ $("#lb").disabled=false;
+}
+function logout(){sessionStorage.removeItem("sc_admin_pw");pw="";location.reload()}
+async function show(){
+ $("#loginView").classList.add("hide");$("#appView").classList.remove("hide");
+ if(!$("#sz").children.length)addRow();
+ await load();
+}
+async function load(){
+ try{items=(await api("list")).products;render()}
+ catch(e){if(e.message=="Wrong password"){logout()}else say("#m",e.message)}
+}
+function render(){
+ $("#cnt").textContent=items.length;
+ $("#cl").innerHTML=[...new Set(["Cakes","Pastries","Cookies","Breads","Cupcakes","Desserts",...items.map(p=>p.category)])].map(c=>`<option value="${esc(c)}">`).join("");
+ $("#list").innerHTML=items.map(p=>`<div class="p ${p.available?"":"off"}"><div class="im">${p.image?`<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">`:esc(p.emoji||"🍰")}</div>
+ <div class="in"><h3>${esc(p.name)}</h3><small>${esc(p.category)}${p.available?"":" · hidden"}</small>
+ <small>${p.options.map(o=>esc(o[0])+" ₹"+o[1]).join(" · ")}</small>
+ <div class="ac"><button class="btn ghost sm" onclick="edit('${p.id}')">Edit</button><button class="btn red sm" onclick="del('${p.id}')">Delete</button></div></div></div>`).join("")||"<p style='color:var(--mut)'>No products yet. Add your first one above.</p>";
+}
+
+/* size rows */
+function addRow(l="",pr=""){
+ const d=document.createElement("div");d.className="r";
+ d.innerHTML=`<input placeholder="Size e.g. 1 kg / Box of 4" value="${esc(l)}"><input type="number" min="1" placeholder="Price" value="${esc(pr)}"><button type="button" class="btn ghost sm" aria-label="Remove" onclick="if($('#sz').children.length>1)this.parentNode.remove()">×</button>`;
+ $("#sz").appendChild(d);
+}
+
+/* images */
+function imgMode(){const f=$("#is").value=="file";$("#if").classList.toggle("hide",!f);$("#iu").classList.toggle("hide",f);preview("")}
+function preview(src){const p=$("#pv");if(src){p.src=src;p.style.display="block"}else p.style.display="none"}
+function pickUrl(){imgData=null;imgUrl=$("#iu").value.trim();preview(imgUrl)}
+function pickFile(){
+ const f=$("#if").files[0];if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{const im=new Image();im.onload=()=>{
+  const m=900,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");
+  c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  const u=c.toDataURL("image/jpeg",.82);imgData={data:u.split(",")[1],type:"image/jpeg"};preview(u)};
+  im.onerror=()=>say("#m","Could not read that image");im.src=rd.result};
+ rd.readAsDataURL(f);
+}
+
+/* save / edit / delete */
+async function saveP(){
+ const name=$("#nm").value.trim(),cat=$("#ct").value.trim();
+ const options=[...$("#sz").children].map(r=>{const i=r.querySelectorAll("input");return[i[0].value.trim(),+i[1].value]}).filter(o=>o[0]&&o[1]>0);
+ if(!name||!cat)return say("#m","Name and category are required");
+ if(!options.length)return say("#m","Add at least one size with a price");
+ $("#sb").disabled=true;$("#sb").textContent="Saving…";
+ try{
+  await api("save",{id:editId,name,category:cat,description:$("#ds").value,tag:$("#tg").value,emoji:$("#em").value.trim(),available:$("#av").checked,options,image:imgData,imageUrl:imgData?"":imgUrl});
+  say("#m",editId?"Product updated":"Product added",true);resetForm();await load();
+ }catch(e){say("#m",e.message)}
+ $("#sb").disabled=false;$("#sb").textContent="Save product";
+}
+function edit(id){
+ const p=items.find(x=>x.id==id);if(!p)return;editId=id;
+ $("#ft").textContent="Edit product";$("#cb").classList.remove("hide");
+ $("#nm").value=p.name;$("#ct").value=p.category;$("#ds").value=p.description;$("#tg").value=p.tag;$("#em").value=p.emoji;$("#av").checked=p.available;
+ $("#sz").innerHTML="";p.options.forEach(o=>addRow(o[0],o[1]));
+ imgData=null;imgUrl=p.image||"";$("#is").value="url";imgMode();$("#iu").value=imgUrl;preview(imgUrl);
+ scrollTo({top:0,behavior:"smooth"});
+}
+function resetForm(){
+ editId=null;imgData=null;imgUrl="";
+ $("#ft").textContent="Add new product";$("#cb").classList.add("hide");
+ ["#nm","#ct","#ds","#em","#iu","#if"].forEach(s=>$(s).value="");$("#tg").value="";$("#av").checked=true;
+ $("#is").value="file";imgMode();$("#sz").innerHTML="";addRow();
+}
+async function del(id){
+ if(!confirm("Delete this product?"))return;
+ try{await api("delete",{id});say("#m","Product deleted",true);await load()}catch(e){say("#m",e.message)}
+}
+async function changePw(){
+ const n=$("#np").value;if(n.length<4)return say("#m","Password must be at least 4 characters");
+ try{await api("changePassword",{newPassword:n});pw=n;sessionStorage.setItem("sc_admin_pw",n);$("#np").value="";say("#m","Password updated",true)}catch(e){say("#m",e.message)}
+}
+$("#pw").addEventListener("keydown",e=>e.key=="Enter"&&login());
+if(pw)show();
+</script></body></html>
