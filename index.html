@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweet Crumbs Bakery | Fresh Cakes, Pastries & More</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6f4;--ink:#3b1f17;--rasp:#d6336c;--rasp2:#b3245a;--choc:#4a2518;--pink:#ffe0e6;--gold:#f2b544;--mut:#8a6a62;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}button,select,input,textarea{font:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.promo{background:var(--choc);color:#fff;text-align:center;font-size:.9rem;padding:7px 10px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,246,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid #f3d3d6}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:1.5rem;color:var(--rasp)}
+.links{display:flex;gap:22px;font-weight:600}.links a:hover{color:var(--rasp)}
+.cartbtn{background:var(--rasp);color:#fff;border:0;border-radius:30px;padding:9px 18px;font-weight:700;cursor:pointer;transition:.2s}
+.cartbtn:hover{background:var(--rasp2);transform:translateY(-1px)}
+.hero{padding:56px 0 40px}.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:800}
+.hero p{margin:16px 0 26px;color:var(--mut);font-size:1.1rem;max-width:480px}
+.btn{display:inline-block;border:0;border-radius:30px;padding:11px 24px;font-weight:700;background:var(--rasp);color:#fff;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--rasp2);transform:translateY(-2px);box-shadow:0 8px 18px #d6336c40}
+.btn.ghost{background:#fff;color:var(--rasp);border:2px solid var(--rasp)}.btn.ghost:hover{background:var(--pink);box-shadow:none}
+.stats{display:flex;gap:28px;margin-top:30px}.stats b{font-family:Fraunces,serif;font-size:1.6rem;display:block}.stats span{color:var(--mut);font-size:.88rem}
+.cake{position:relative;height:380px;border-radius:44% 56% 50% 50%/55% 45% 55% 45%;background:linear-gradient(145deg,#ffd0da,#ffb3c4);display:grid;place-items:center;font-size:12rem;animation:float 5s ease-in-out infinite;box-shadow:0 30px 60px #d6336c33}
+.cake i{position:absolute;font-style:normal;font-size:3rem}
+@keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
+section{padding:54px 0}.sh{text-align:center;margin-bottom:30px}.sh h2{font-size:2.2rem}.sh p{color:var(--mut)}
+.cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px}
+.cat{border:2px solid #f3c6cd;background:#fff;border-radius:30px;padding:7px 18px;font-weight:700;cursor:pointer;transition:.2s}
+.cat.on,.cat:hover{background:var(--rasp);border-color:var(--rasp);color:#fff}
+.tools{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.tools input,.tools select{padding:10px 16px;border-radius:30px;border:2px solid #f3c6cd;background:#fff;min-width:230px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 6px 22px #4a251812;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 34px #4a251825}
+.img{height:170px;display:grid;place-items:center;font-size:5.5rem;position:relative;overflow:hidden}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:var(--choc);color:#fff;font-size:.75rem;padding:3px 11px;border-radius:20px;font-family:Nunito}
+.cb{padding:16px}.cb h3{font-size:1.15rem}.cb p{color:var(--mut);font-size:.88rem;margin:4px 0 10px;min-height:42px}
+.cb select{width:100%;padding:8px 12px;border-radius:12px;border:2px solid #f3c6cd;background:#fff;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.row b{font-size:1.3rem;color:var(--rasp)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btns .btn{padding:9px 6px;font-size:.88rem}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.f{background:#fff;border-radius:20px;padding:24px;text-align:center}.f span{font-size:2.4rem}.f h3{margin:8px 0 4px;font-size:1.1rem}.f p{color:var(--mut);font-size:.9rem}
+.alt{background:var(--pink)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.about .big{height:320px;border-radius:30px;background:#fff;display:grid;place-items:center;font-size:8rem}
+.about h2{font-size:2.2rem;margin-bottom:12px}.about p{color:var(--mut);margin-bottom:10px}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.r{background:#fff;border-radius:20px;padding:22px}.r b{display:block;margin-top:10px}.r small{color:var(--mut)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:center}
+footer{background:var(--choc);color:#e8cfc8;text-align:center;padding:28px 10px;font-size:.92rem}
+.ov{position:fixed;inset:0;background:#2a120c88;z-index:90;opacity:0;pointer-events:none;transition:.25s}.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:100;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+.drawer.on{transform:none}.dh{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f3d3d6}
+.x{background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--mut)}
+.items{flex:1;overflow:auto;padding:14px 20px}.it{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed #f0cfd3}
+.it .e{font-size:2.2rem}.it .e img{width:46px;height:46px;border-radius:10px;object-fit:cover;display:block}.it div{flex:1}.it small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--rasp);background:#fff;color:var(--rasp);cursor:pointer;font-weight:700}
+.df{padding:16px 20px;border-top:1px solid #f3d3d6}.df .t{display:flex;justify-content:space-between;margin-bottom:4px}.df .t.g{font-weight:800;font-size:1.15rem;color:var(--rasp)}
+.coup{display:flex;gap:8px;margin:10px 0}.coup input{flex:1;padding:8px 12px;border-radius:12px;border:2px solid #f3c6cd}
+.modal{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:14px}.modal.on{display:grid}
+.mb{background:#fff;border-radius:24px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:26px;animation:pop .3s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.mb h2{margin-bottom:14px}.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:700;display:block;margin-bottom:3px}
+.mb input,.mb select,.mb textarea{width:100%;padding:10px 13px;border-radius:12px;border:2px solid #f3c6cd;background:#fff}
+.mb input:focus,.mb select:focus,.mb textarea:focus,.cat:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.sum{background:var(--bg);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:.92rem}
+.wa{position:fixed;bottom:20px;right:20px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.8rem;z-index:40;box-shadow:0 8px 22px #25d36660}
+.toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,30px);background:var(--choc);color:#fff;padding:10px 22px;border-radius:30px;opacity:0;transition:.3s;z-index:200;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(18px);transition:.6s}.rv.in{opacity:1;transform:none}
+@media(max-width:800px){.hg,.about{grid-template-columns:1fr}.links{display:none}.cake{height:280px;font-size:8rem}.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="promo">Free delivery above ₹999 &nbsp;|&nbsp; Use code <b>SWEET10</b> for 10% off</div>
+<header><div class="wrap nav"><a class="logo" href="#top">🧁 Sweet Crumbs</a>
+<nav class="links"><a href="#menu">Menu</a><a href="#why">Why us</a><a href="#about">Our story</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+<button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="cc">0</span>)</button></div></header>
+
+<div class="hero" id="top"><div class="wrap hg"><div>
+<h1>Baked fresh every morning, made with love.</h1>
+<p>Custom cakes, buttery pastries and warm cookies for every celebration. Order in a minute and we confirm on WhatsApp.</p>
+<a class="btn" href="#menu">Order now</a> <a class="btn ghost" href="#why">Why Sweet Crumbs</a>
+<div class="stats"><div><b>5,000+</b><span>Happy customers</span></div><div><b>40+</b><span>Fresh items</span></div><div><b>4.9★</b><span>Average rating</span></div></div></div>
+<div class="cake">🎂<i style="top:6%;left:8%">🍓</i><i style="bottom:10%;right:6%">🍫</i><i style="top:14%;right:10%">✨</i></div></div></div>
+
+<section id="menu"><div class="wrap"><div class="sh"><h2>Our Menu</h2><p>Pick a size, add to cart or buy right now.</p></div>
+<div class="cats" id="cats"></div>
+<div class="tools"><input id="q" placeholder="Search cakes, cookies, bread…" oninput="Q=this.value;draw()" aria-label="Search"><select onchange="S=this.value;draw()" aria-label="Sort"><option value="">Sort: Popular</option><option value="l">Price: Low to High</option><option value="h">Price: High to Low</option></select></div>
+<div class="grid" id="grid"></div></div></section>
+
+<section class="alt" id="why"><div class="wrap"><div class="sh"><h2>Why people love us</h2></div><div class="feat">
+<div class="f rv"><span>🌾</span><h3>Fresh ingredients</h3><p>Real butter, Belgian chocolate, no preservatives.</p></div>
+<div class="f rv"><span>🎨</span><h3>Custom designs</h3><p>Photo cakes, themes and a message of your choice.</p></div>
+<div class="f rv"><span>🛵</span><h3>Same-day delivery</h3><p>Order before 2 PM for delivery today.</p></div>
+<div class="f rv"><span>🥚</span><h3>Eggless options</h3><p>Most cakes are available without egg.</p></div></div></div></section>
+
+<section id="about"><div class="wrap about"><div class="big rv">👩‍🍳</div><div class="rv"><h2>A small bakery with a big oven</h2>
+<p>We started in a home kitchen with one chocolate cake recipe. Today every order is still baked in small batches by our team, the same morning it reaches you.</p>
+<p>Planning a wedding, birthday or office party? Message us on WhatsApp and we will design it together.</p><a class="btn" href="#contact">Talk to us</a></div></div></section>
+
+<section class="alt" id="reviews"><div class="wrap"><div class="sh"><h2>Sweet words from customers</h2></div><div class="rev">
+<div class="r rv">⭐⭐⭐⭐⭐<p>The truffle cake was the star of my daughter's birthday. Soft, rich and delivered on time.</p><b>Priya S.</b><small>Birthday order</small></div>
+<div class="r rv">⭐⭐⭐⭐⭐<p>Best croissants in town. Flaky and still warm. Ordering on WhatsApp is so easy.</p><b>Rahul M.</b><small>Regular customer</small></div>
+<div class="r rv">⭐⭐⭐⭐⭐<p>They made a custom anniversary cake exactly like my idea. Highly recommended.</p><b>Neha K.</b><small>Custom cake</small></div></div></div></section>
+
+<section id="contact"><div class="wrap"><div class="sh"><h2>Visit or call us</h2></div><div class="contact">
+<div class="f"><span>📍</span><h3>Bakery</h3><p>Your Street, Your City</p></div>
+<div class="f"><span>🕒</span><h3>Open daily</h3><p>8:00 AM – 10:00 PM</p></div>
+<div class="f"><span>📞</span><h3>Order by phone</h3><p><a id="tel" href="#">Call us</a></p></div></div></div></section>
+<footer>© 2026 Sweet Crumbs Bakery. Baked with love.</footer>
+<a class="wa" id="wafloat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer"><div class="dh"><h2>Your cart</h2><button class="x" onclick="closeAll()" aria-label="Close">×</button></div>
+<div class="items" id="items"></div>
+<div class="df"><div class="coup"><input id="cp" placeholder="Coupon code"><button class="btn ghost" onclick="applyCp()">Apply</button></div>
+<div id="tot"></div><button class="btn" style="width:100%;margin-top:10px" onclick="checkout()">Checkout</button></div></aside>
+
+<div class="modal" id="ck"><div class="mb"><h2>Delivery details</h2><form id="f" onsubmit="return place(event)"><div class="fg">
+<div><label>Full name *</label><input id="n" required></div><div><label>WhatsApp / phone *</label><input id="ph" required inputmode="tel" pattern="[0-9+ ]{10,15}" title="Enter a valid phone number"></div>
+<div class="full"><label>Full address *</label><textarea id="ad" rows="2" required placeholder="House no, street, landmark, area, pincode"></textarea></div>
+<div><label>Order type</label><select id="ty" onchange="sum()"><option>Delivery</option><option>Pickup</option></select></div>
+<div><label>Payment</label><select id="pm"><option>Cash / UPI on delivery</option><option>Pay by UPI (send screenshot)</option></select></div>
+<div><label>Date *</label><input type="date" id="dt" required></div>
+<div><label>Time slot</label><select id="tm"><option>9 AM – 12 PM</option><option>12 PM – 3 PM</option><option>3 PM – 6 PM</option><option>6 PM – 9 PM</option></select></div>
+<div class="full"><label>Message on cake / special note</label><textarea id="nt" rows="2" placeholder="e.g. Happy Birthday Aarav, eggless, less sugar"></textarea></div></div>
+<div class="sum" id="sm"></div><button class="btn" style="width:100%">Place order on WhatsApp</button>
+<button type="button" class="btn ghost" style="width:100%;margin-top:8px" onclick="closeAll()">Back</button></form></div></div>
+<div class="modal" id="ok"><div class="mb" style="text-align:center"><div style="font-size:4rem">🎉</div><h2>Order sent!</h2><p id="okm" style="margin:8px 0 16px;color:var(--mut)"></p><button class="btn" onclick="closeAll()">Continue shopping</button></div></div>
+<div class="toast" id="ts"></div>
+
+<script>
+/* ====== EDIT THESE TWO LINES ====== */
+const CFG={
+ WA:"919712232866",            // your WhatsApp number with country code, no + or spaces
+ SHEET:"https://script.google.com/macros/s/AKfycbzaoLJR90-HDz5bhb35gziDMXHrxjErzde-UA1WJ9BWPt6YkTumcKyTq5nRN54uJvemcw/exec",                     // paste your Google Apps Script Web App URL here (same URL in admin.html)
+ FREE:999, FEE:50, NAME:"Sweet Crumbs Bakery"};
+/* ================================== */
+const bg=["#ffd6df","#ffe8c7","#e9d5ff","#d5f5e3","#ffe0cc","#d6ecff"];
+/* Products are added from admin.html and loaded here */
+let P=[],loaded=false;
+const COUP={SWEET10:.10,FIRST15:.15,CAKE20:.20};
+const $=s=>document.querySelector(s),rs=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gp=id=>P.find(p=>p.id==id);
+let cart=[],cat="All",Q="",S="",coupon="";
+try{cart=JSON.parse(localStorage.getItem("sc_cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("sc_cart",JSON.stringify(cart))}catch(e){}};
+function toast(m){const t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("on"),1800)}
+function buildCats(){
+ $("#cats").innerHTML=["All",...new Set(P.map(p=>p.c))].map(c=>`<button class="cat${c==cat?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+ document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("on",x==b));draw()});
+}
+function draw(){
+ if(!loaded){$("#grid").innerHTML="<p style='grid-column:1/-1;text-align:center;color:var(--mut)'>Loading menu…</p>";return}
+ let l=P.filter(p=>(cat=="All"||p.c==cat)&&(p.n+p.d+p.c).toLowerCase().includes(Q.toLowerCase()));
+ if(S)l.sort((a,b)=>S=="l"?a.o[0][1]-b.o[0][1]:b.o[0][1]-a.o[0][1]);
+ $("#grid").innerHTML=l.map(p=>`<div class="card"><div class="img" style="background:${p.bg}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}${p.img?"":esc(p.e)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}</div><div class="cb"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
+ <select id="o${p.id}" onchange="$('#p${p.id}').textContent=rs(gp('${p.id}').o[this.value][1])" aria-label="Size">${p.o.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join("")}</select>
+ <div class="row"><b id="p${p.id}">${rs(p.o[0][1])}</b></div>
+ <div class="btns"><button class="btn ghost" onclick="add('${p.id}')">Add to cart</button><button class="btn" onclick="add('${p.id}',1)">Buy now</button></div></div></div>`).join("")||"<p style='grid-column:1/-1;text-align:center;color:var(--mut)'>"+(P.length?"Nothing found. Try another search.":"Our menu is being updated. Please check back soon!")+"</p>";
+}
+function add(id,now){const i=+$("#o"+id).value,k=id+"-"+i,x=cart.find(c=>c.k==k);x?x.q++:cart.push({k,id,i,q:1});save();upd();now?checkout():toast(gp(id).n+" added to cart")}
+function chg(k,d){const x=cart.find(c=>c.k==k);x.q+=d;if(x.q<1)cart=cart.filter(c=>c.k!=k);save();upd()}
+const live=()=>cart.filter(c=>gp(c.id)&&gp(c.id).o[c.i]);
+function calc(){const sub=live().reduce((s,c)=>s+gp(c.id).o[c.i][1]*c.q,0),disc=sub*(COUP[coupon]||0),pick=$("#ty")&&$("#ty").value=="Pickup",fee=sub&&!pick&&sub-disc<CFG.FREE?CFG.FEE:0;return{sub,disc,fee,tot:sub-disc+fee}}
+function upd(){
+ const L=live();
+ $("#cc").textContent=L.reduce((s,c)=>s+c.q,0);
+ $("#items").innerHTML=L.map(c=>{const p=gp(c.id);return`<div class="it"><span class="e">${p.img?`<img src="${esc(p.img)}" alt="" referrerpolicy="no-referrer">`:esc(p.e)}</span><div><b>${esc(p.n)}</b><br><small>${esc(p.o[c.i][0])} · ${rs(p.o[c.i][1])}</small><div class="qty"><button onclick="chg('${c.k}',-1)" aria-label="Less">−</button>${c.q}<button onclick="chg('${c.k}',1)" aria-label="More">+</button></div></div><b>${rs(p.o[c.i][1]*c.q)}</b></div>`}).join("")||"<p style='text-align:center;color:var(--mut);margin-top:40px'>Your cart is empty.<br>Add something sweet from the menu.</p>";
+ const t=calc();$("#tot").innerHTML=`<div class="t"><span>Subtotal</span><span>${rs(t.sub)}</span></div>${t.disc?`<div class="t"><span>Discount (${coupon})</span><span>−${rs(t.disc)}</span></div>`:""}<div class="t"><span>Delivery</span><span>${t.fee?rs(t.fee):"Free"}</span></div><div class="t g"><span>Total</span><span>${rs(t.tot)}</span></div>`;
+}
+function applyCp(){const c=$("#cp").value.trim().toUpperCase();if(COUP[c]){coupon=c;toast("Coupon "+c+" applied");}else{coupon="";toast("Invalid coupon code")}upd()}
+function openCart(){$("#ov").classList.add("on");$("#drawer").classList.add("on");upd()}
+function closeAll(){["#ov","#drawer","#ck","#ok"].forEach(s=>$(s).classList.remove("on"))}
+function checkout(){if(!live().length)return toast("Your cart is empty");closeAll();$("#ov").classList.add("on");$("#ck").classList.add("on");sum()}
+function sum(){const t=calc();$("#sm").innerHTML=live().map(c=>`${esc(gp(c.id).n)} (${esc(gp(c.id).o[c.i][0])}) × ${c.q}`).join("<br>")+`<hr style="margin:8px 0;border:0;border-top:1px dashed #e8b9c1"><b>Total payable: ${rs(t.tot)}</b>`;upd()}
+function place(e){e.preventDefault();const t=calc(),id="SC"+Date.now().toString().slice(-7);
+ const lines=live().map(c=>{const p=gp(c.id),o=p.o[c.i];return`${p.n} (${o[0]}) x${c.q} = ${rs(o[1]*c.q)}`});
+ const d={orderId:id,time:new Date().toLocaleString("en-IN"),name:$("#n").value.trim(),phone:$("#ph").value.trim(),address:$("#ad").value.trim(),type:$("#ty").value,payment:$("#pm").value,date:$("#dt").value,slot:$("#tm").value,note:$("#nt").value.trim(),items:lines.join("\n"),subtotal:t.sub,discount:t.disc,coupon,delivery:t.fee,total:t.tot};
+ const msg=`*New Order – ${CFG.NAME}*\nOrder ID: ${id}\n\n*Customer:* ${d.name}\n*Phone:* ${d.phone}\n*Address:* ${d.address}\n\n*Items:*\n${lines.map(l=>"• "+l).join("\n")}\n\n*Subtotal:* ${rs(t.sub)}${t.disc?`\n*Discount (${coupon}):* −${rs(t.disc)}`:""}\n*Delivery:* ${t.fee?rs(t.fee):"Free"}\n*Total:* ${rs(t.tot)}\n\n*${d.type} on:* ${d.date}, ${d.slot}\n*Payment:* ${d.payment}\n*Note/Cake message:* ${d.note||"-"}`;
+ if(CFG.SHEET)fetch(CFG.SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).catch(()=>{});
+ window.open(`https://wa.me/${CFG.WA}?text=${encodeURIComponent(msg)}`,"_blank");
+ cart=[];coupon="";save();upd();$("#f").reset();closeAll();$("#ov").classList.add("on");$("#ok").classList.add("on");
+ $("#okm").textContent=`Your order ${id} is ready to send. Tap send in WhatsApp and we will confirm shortly.`;return false}
+async function loadProducts(){
+ try{
+  if(!CFG.SHEET)throw 0;
+  const r=await fetch(CFG.SHEET+(CFG.SHEET.includes("?")?"&":"?")+"action=products"),j=await r.json();
+  P=(j.products||[]).map((p,i)=>({id:p.id,n:p.name,c:p.category||"Other",e:p.emoji||"🍰",tag:p.tag||"",d:p.description||"",img:p.image||"",o:p.options.map(o=>[o[0],+o[1]]),bg:bg[i%6]}));
+ }catch(e){P=[]}
+ loaded=true;
+ cart=cart.filter(c=>gp(c.id)&&gp(c.id).o[c.i]);save();
+ buildCats();draw();upd();
+}
+const d0=new Date();$("#dt").min=d0.toISOString().slice(0,10);
+$("#wafloat").href=`https://wa.me/${CFG.WA}?text=${encodeURIComponent("Hi! I want to know more about your cakes.")}`;
+$("#tel").href="tel:+"+CFG.WA;$("#tel").textContent="+"+CFG.WA;
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+document.addEventListener("keydown",e=>e.key=="Escape"&&closeAll());
+draw();upd();loadProducts();
+</script></body></html>
